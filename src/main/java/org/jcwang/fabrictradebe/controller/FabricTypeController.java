@@ -30,15 +30,15 @@ public class FabricTypeController {
         return fabricTypeService.findAll();
     }
 
-    @GetMapping("/next-no")
-    public Map<String, String> previewFabricTypeNo() {
-        return Map.of("number", fabricTypeService.previewFabricTypeNo());
+    @GetMapping("/next-system-no")
+    public Map<String, String> previewFabricTypeSystemNo() {
+        return Map.of("fabricTypeSystemNo", fabricTypeService.previewFabricTypeSystemNo());
     }
 
-    @GetMapping("/{fabricTypeNo}")
-    public ResponseEntity<FabricType> findByFabricTypeNo(
-            @PathVariable("fabricTypeNo") String fabricTypeNo) {
-        FabricType fabricType = fabricTypeService.findByFabricTypeNo(fabricTypeNo);
+    @GetMapping("/{fabricTypeSystemNo}")
+    public ResponseEntity<FabricType> findByFabricTypeSystemNo(
+            @PathVariable("fabricTypeSystemNo") String fabricTypeSystemNo) {
+        FabricType fabricType = fabricTypeService.findByFabricTypeSystemNo(fabricTypeSystemNo);
         return fabricType == null
                 ? ResponseEntity.notFound().build()
                 : ResponseEntity.ok(fabricType);
@@ -48,23 +48,23 @@ public class FabricTypeController {
     public ResponseEntity<FabricType> create(@RequestBody FabricType fabricType) {
         FabricType createdFabricType = fabricTypeService.create(fabricType);
         return ResponseEntity.created(URI.create(
-                "/api/fabric-types/" + createdFabricType.getFabricTypeNo()))
+                "/api/fabric-types/" + createdFabricType.getFabricTypeSystemNo()))
                 .body(createdFabricType);
     }
 
-    @PutMapping("/{fabricTypeNo}")
+    @PutMapping("/{fabricTypeSystemNo}")
     public ResponseEntity<Void> update(
-            @PathVariable("fabricTypeNo") String fabricTypeNo,
+            @PathVariable("fabricTypeSystemNo") String fabricTypeSystemNo,
             @RequestBody FabricType fabricType) {
-        return fabricTypeService.update(fabricTypeNo, fabricType)
+        return fabricTypeService.update(fabricTypeSystemNo, fabricType)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();
     }
 
-    @DeleteMapping("/{fabricTypeNo}")
+    @DeleteMapping("/{fabricTypeSystemNo}")
     public ResponseEntity<Void> logicDelete(
-            @PathVariable("fabricTypeNo") String fabricTypeNo) {
-        return fabricTypeService.logicDelete(fabricTypeNo)
+            @PathVariable("fabricTypeSystemNo") String fabricTypeSystemNo) {
+        return fabricTypeService.logicDelete(fabricTypeSystemNo)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();
     }

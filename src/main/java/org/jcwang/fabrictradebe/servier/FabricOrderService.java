@@ -9,6 +9,8 @@ import org.jcwang.fabrictradebe.dao.FabricEmployeeMapper;
 import org.jcwang.fabrictradebe.dao.FabricOrderItemMapper;
 import org.jcwang.fabrictradebe.dao.FabricOrderMapper;
 import org.jcwang.fabrictradebe.dao.FabricTypeMapper;
+import org.jcwang.fabrictradebe.model.FabricCustomer;
+import org.jcwang.fabrictradebe.model.FabricEmployee;
 import org.jcwang.fabrictradebe.model.FabricOrder;
 import org.jcwang.fabrictradebe.model.FabricOrderDetail;
 import org.jcwang.fabrictradebe.model.FabricOrderItem;
@@ -167,17 +169,29 @@ public class FabricOrderService {
     }
 
     private void validateReferences(FabricOrder order) {
-        if (order.getCustomerNo() != null
-                && customerMapper.findByCustomerNo(order.getCustomerNo()) == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "客户编号不存在或已删除");
+        if (order.getCustomerSystemNo() != null) {
+            FabricCustomer customer =
+                    customerMapper.findByCustomerSystemNo(order.getCustomerSystemNo());
+            if (customer == null) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "客户系统编号不存在或已删除");
+            }
+            order.setEmployeeNo(customer.getEmployeeNo());
         }
-        if (order.getEmployeeNo() != null
-                && employeeMapper.findByEmployeeNo(order.getEmployeeNo()) == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "员工编号不存在或已删除");
+        if (order.getEmployeeNo() != null) {
+            FabricEmployee employee = employeeMapper.findByEmployeeNo(order.getEmployeeNo());
+            if (employee == null) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "员工编号不存在或已删除");
+            }
+            if (!"业务员".equals(employee.getEmployeeType())) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "订单业务员必须是业务员类型");
+            }
         }
-        if (order.getFabricTypeNo() != null
-                && fabricTypeMapper.findByFabricTypeNo(order.getFabricTypeNo()) == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "布种编号不存在或已删除");
+        if (order.getFabricTypeSystemNo() != null
+                && !fabricTypeMapper.existsActiveByFabricTypeSystemNo(order.getFabricTypeSystemNo())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "布种系统编号不存在或已删除");
         }
     }
 

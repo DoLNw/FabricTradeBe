@@ -30,15 +30,15 @@ public class FabricCustomerController {
         return customerService.findAll();
     }
 
-    @GetMapping("/next-no")
-    public Map<String, String> previewCustomerNo() {
-        return Map.of("number", customerService.previewCustomerNo());
+    @GetMapping("/next-system-no")
+    public Map<String, String> previewCustomerSystemNo() {
+        return Map.of("customerSystemNo", customerService.previewCustomerSystemNo());
     }
 
-    @GetMapping("/{customerNo}")
-    public ResponseEntity<FabricCustomer> findByCustomerNo(
-            @PathVariable("customerNo") String customerNo) {
-        FabricCustomer customer = customerService.findByCustomerNo(customerNo);
+    @GetMapping("/{customerSystemNo}")
+    public ResponseEntity<FabricCustomer> findByCustomerSystemNo(
+            @PathVariable("customerSystemNo") String customerSystemNo) {
+        FabricCustomer customer = customerService.findByCustomerSystemNo(customerSystemNo);
         return customer == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(customer);
     }
 
@@ -46,23 +46,23 @@ public class FabricCustomerController {
     public ResponseEntity<FabricCustomer> create(@RequestBody FabricCustomer customer) {
         FabricCustomer createdCustomer = customerService.create(customer);
         return ResponseEntity.created(URI.create(
-                "/api/fabric-customers/" + createdCustomer.getCustomerNo()))
+                "/api/fabric-customers/" + createdCustomer.getCustomerSystemNo()))
                 .body(createdCustomer);
     }
 
-    @PutMapping("/{customerNo}")
+    @PutMapping("/{customerSystemNo}")
     public ResponseEntity<Void> update(
-            @PathVariable("customerNo") String customerNo,
+            @PathVariable("customerSystemNo") String customerSystemNo,
             @RequestBody FabricCustomer customer) {
-        return customerService.update(customerNo, customer)
+        return customerService.update(customerSystemNo, customer)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();
     }
 
-    @DeleteMapping("/{customerNo}")
+    @DeleteMapping("/{customerSystemNo}")
     public ResponseEntity<Void> logicDelete(
-            @PathVariable("customerNo") String customerNo) {
-        return customerService.logicDelete(customerNo)
+            @PathVariable("customerSystemNo") String customerSystemNo) {
+        return customerService.logicDelete(customerSystemNo)
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.notFound().build();
     }

@@ -13,9 +13,9 @@ public class FabricOrder {
     private String customerOrderNo;
     private String orderType;
     private String productType;
-    private String customerNo;
+    private String customerSystemNo;
     private String employeeNo;
-    private String fabricTypeNo;
+    private String fabricTypeSystemNo;
     private String paymentMethod;
     private String priceUnit;
     private String currency;

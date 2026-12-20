@@ -8,8 +8,15 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 public class FabricType {
+    private String fabricTypeSystemNo;
     private String fabricTypeNo;
     private String fabricTypeName;
+    private String greigeYarnComposition;
+    private String greigeWarpYarn;
+    private String greigeWeftYarn;
+    private String greigeTwist;
+    private String finishedWeight;
+    private String finishedWidth;
     private String reserve1;
     private String reserve2;
     private String reserve3;

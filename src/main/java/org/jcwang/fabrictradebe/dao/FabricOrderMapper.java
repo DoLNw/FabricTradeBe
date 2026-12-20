@@ -33,14 +33,14 @@ public interface FabricOrderMapper {
 
     @Insert("""
             INSERT INTO fabric_order_fat (
-                order_no, customer_order_no, order_type, product_type, customer_no,
-                employee_no, fabric_type_no, payment_method, price_unit, currency,
+                order_no, customer_order_no, order_type, product_type, customer_system_no,
+                employee_no, fabric_type_system_no, payment_method, price_unit, currency,
                 order_date, delivery_date, delivery_address, packaging, after_finishing,
                 customer_tag, remark, reserve1, reserve2, reserve3, reserve4, reserve5,
                 reserve6, reserve7, reserve8, reserve9, reserve10, create_by, update_by
             ) VALUES (
-                #{orderNo}, #{customerOrderNo}, #{orderType}, #{productType}, #{customerNo},
-                #{employeeNo}, #{fabricTypeNo}, #{paymentMethod}, #{priceUnit}, #{currency},
+                #{orderNo}, #{customerOrderNo}, #{orderType}, #{productType}, #{customerSystemNo},
+                #{employeeNo}, #{fabricTypeSystemNo}, #{paymentMethod}, #{priceUnit}, #{currency},
                 #{orderDate}, #{deliveryDate}, #{deliveryAddress}, #{packaging}, #{afterFinishing},
                 #{customerTag}, #{remark}, #{reserve1}, #{reserve2}, #{reserve3}, #{reserve4},
                 #{reserve5}, #{reserve6}, #{reserve7}, #{reserve8}, #{reserve9}, #{reserve10},
@@ -54,9 +54,9 @@ public interface FabricOrderMapper {
             SET customer_order_no = #{order.customerOrderNo},
                 order_type = #{order.orderType},
                 product_type = #{order.productType},
-                customer_no = #{order.customerNo},
+                customer_system_no = #{order.customerSystemNo},
                 employee_no = #{order.employeeNo},
-                fabric_type_no = #{order.fabricTypeNo},
+                fabric_type_system_no = #{order.fabricTypeSystemNo},
                 payment_method = #{order.paymentMethod},
                 price_unit = #{order.priceUnit},
                 currency = #{order.currency},
